@@ -1,1 +1,4 @@
-# 22646031_NguyenTrongNghia_Tuan07
+# Nguyễn Trọng Nghĩa - Gate api service
+# Bùi Ngọc Sang - Auth service
+# Lâm Ngọc Thanh Phú - OrderService
+
