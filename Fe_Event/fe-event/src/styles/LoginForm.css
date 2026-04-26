@@ -1,0 +1,39 @@
+.login-form {
+  background: white;
+  padding: 40px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.login-form h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--dark-text);
+  font-size: 28px;
+}
+
+.login-form .form-group {
+  margin-bottom: 20px;
+}
+
+.login-form .btn-primary {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.login-form .hint {
+  text-align: center;
+  color: var(--light-text);
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+@media (max-width: 480px) {
+  .login-form {
+    padding: 20px;
+  }
+
+  .login-form h2 {
+    font-size: 24px;
+  }
+}

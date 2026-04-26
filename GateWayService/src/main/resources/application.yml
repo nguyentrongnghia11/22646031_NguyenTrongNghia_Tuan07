@@ -1,0 +1,58 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        # User Service Route
+        - id: user-service
+          uri: http://172.28.42.21:8081
+          predicates:
+            - Path=/api/users/**,/users/**
+          filters:
+            - StripPrefix=0
+
+        # Movie Service Route
+        - id: movie-service
+          uri: http://172.28.42.21:8081
+          predicates:
+            - Path=/api/movies/**
+          filters:
+            - StripPrefix=0
+
+        # Booking Service Route
+        - id: booking-service
+          uri: http://172.28.42.121:8083
+          predicates:
+            - Path=/api/bookings/**,/bookings/**
+          filters:
+            - StripPrefix=0
+
+        # Payment Service Route
+        - id: payment-service
+          uri: http://192.168.2.5:8084
+          predicates:
+            - Path=/api/payments/**,/payments/**
+          filters:
+            - StripPrefix=0
+
+  # Logging configuration
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.http.server.reactive: DEBUG
+    io.github.resilience4j: DEBUG
+
+# Actuator configuration for health checks
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
+
